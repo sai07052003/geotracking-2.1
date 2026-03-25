@@ -116,6 +116,78 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .btn-sm.danger-sm:hover{border-color:var(--danger);background:rgba(255,75,110,.08)}
 .btn-sm .icon{width:16px;height:16px;font-size:14px;text-align:center}
 
+/* ── ZONE MODE RADIO BUTTONS ── */
+.zone-mode-selector{
+  display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:4px;
+}
+.zone-mode-option{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 10px;cursor:pointer;transition:all .2s;position:relative;
+  font-family:var(--font-mono);font-size:11px;color:var(--muted);
+  background:var(--surface2);border:none;
+}
+.zone-mode-option:first-child{border-right:1px solid var(--border)}
+.zone-mode-option input[type=radio]{position:absolute;opacity:0;width:0;height:0}
+.zone-mode-option.selected{
+  background:rgba(0,229,255,.08);color:var(--accent);
+}
+.zone-mode-option .mode-dot{
+  width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;transition:all .2s;
+}
+.zone-mode-option.selected .mode-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 6px rgba(0,229,255,.5)}
+
+/* Draw mode panel */
+#drawModePanel{display:flex;flex-direction:column;gap:8px}
+/* Manual mode panel */
+#manualModePanel{display:none;flex-direction:column;gap:0}
+
+.manual-coords-wrap{
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;margin-bottom:8px;
+}
+.manual-coord-row{
+  display:flex;align-items:center;gap:6px;padding:8px 10px;
+  border-bottom:1px solid var(--border);
+}
+.manual-coord-row:last-child{border-bottom:none}
+.manual-coord-num{
+  font-family:var(--font-mono);font-size:10px;color:var(--muted);
+  min-width:18px;text-align:center;
+}
+.manual-coord-row input{
+  flex:1;padding:6px 8px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:6px;color:var(--text);font-family:var(--font-mono);font-size:11px;
+  outline:none;transition:border-color .2s;min-width:0;
+}
+.manual-coord-row input:focus{border-color:var(--accent)}
+.manual-coord-row input.invalid{border-color:var(--danger)}
+.manual-coord-sep{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.manual-remove-btn{
+  background:none;border:none;color:var(--muted);cursor:pointer;padding:3px 5px;
+  border-radius:4px;transition:color .2s;font-size:14px;flex-shrink:0;
+}
+.manual-remove-btn:hover{color:var(--danger)}
+.manual-remove-btn:disabled{opacity:.25;cursor:not-allowed}
+.btn-add-point{
+  width:100%;padding:8px 14px;border:1px dashed var(--border);border-radius:8px;
+  background:transparent;color:var(--muted);font-family:var(--font-mono);font-size:11px;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-bottom:8px;
+}
+.btn-add-point:hover{border-color:var(--accent);color:var(--accent)}
+.manual-error{
+  background:rgba(255,75,110,.08);border:1px solid rgba(255,75,110,.25);border-radius:6px;
+  padding:8px 10px;font-family:var(--font-mono);font-size:11px;color:var(--danger);
+  margin-bottom:8px;display:none;
+}
+.manual-error.show{display:block}
+.btn-plot-zone{
+  width:100%;padding:10px 14px;border:1px solid rgba(0,229,255,.4);border-radius:8px;
+  background:rgba(0,229,255,.07);color:var(--accent);font-family:var(--font-mono);font-size:12px;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;
+}
+.btn-plot-zone:hover{background:rgba(0,229,255,.14);border-color:var(--accent);box-shadow:0 0 14px rgba(0,229,255,.15)}
+
 .zone-list{padding:12px 16px;flex:1;overflow-y:auto}
 .zone-item{
   background:var(--surface2);border:1px solid var(--border);border-radius:8px;
@@ -368,6 +440,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 }
 .modal-check-item:last-child{border-bottom:none}
 .modal-check-item .ck{color:var(--danger);font-size:13px}
+::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 
@@ -428,41 +501,19 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
   display:none;align-items:center;justify-content:center;
 }
 .modal-overlay.show{display:flex}
-.modal-box{
-  background:var(--surface);border:1px solid var(--border);border-radius:16px;
-  padding:36px 32px;width:380px;max-width:92vw;
-  box-shadow:0 0 60px rgba(255,75,110,.12),0 16px 48px rgba(0,0,0,.7);
-  animation:modalIn .2s ease;
-}
-@keyframes modalIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-icon{font-size:40px;text-align:center;margin-bottom:16px}
-.modal-title{font-size:18px;font-weight:800;text-align:center;margin-bottom:8px}
-.modal-body{font-size:13px;color:var(--muted);text-align:center;line-height:1.6;font-family:var(--font-mono);margin-bottom:28px}
-.modal-actions{display:flex;gap:10px}
-.modal-cancel{
-  flex:1;padding:12px;border-radius:8px;border:1px solid var(--border);
-  background:var(--surface2);color:var(--text);font-family:var(--font-head);
-  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;
-}
-.modal-cancel:hover{border-color:var(--muted)}
-.modal-confirm{
-  flex:1;padding:12px;border-radius:8px;border:none;
-  background:var(--danger);color:#fff;font-family:var(--font-head);
-  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;
-  box-shadow:0 0 20px rgba(255,75,110,.3);
-}
-.modal-confirm:hover{background:#ff6b85;box-shadow:0 0 30px rgba(255,75,110,.45)}
-.modal-checklist{
+
+/* Worker zones info card */
+.worker-zones-info{
   background:var(--bg);border:1px solid var(--border);border-radius:8px;
-  padding:12px 16px;margin-bottom:20px;
+  padding:10px 14px;font-family:var(--font-mono);font-size:11px;
+  color:var(--muted);margin-top:8px;
 }
-.modal-check-item{
-  display:flex;align-items:center;gap:10px;padding:5px 0;
-  font-family:var(--font-mono);font-size:11px;color:var(--muted);
-  border-bottom:1px solid var(--border);
+.worker-zone-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);
+  border-radius:5px;padding:3px 8px;font-family:var(--font-mono);font-size:10px;
+  color:var(--accent);margin:2px;
 }
-.modal-check-item:last-child{border-bottom:none}
-.modal-check-item .ck{color:var(--danger);font-size:13px}
 </style>
 </head>
 <body>
@@ -531,21 +582,56 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
       <div class="stab" onclick="switchSTab('photos',this)">Photos</div>
       <div class="stab" onclick="switchSTab('alerts',this)">Alerts</div>
     </div>
-    <!-- Zones -->
+
+    <!-- ── ZONES PANEL ── -->
     <div class="stab-panel active" id="sp-zones">
       <div class="zone-controls">
-        <button class="btn-sm" id="drawZoneBtn" onclick="toggleZoneDrawing()">
-          <span class="icon">✏️</span> Create Zone
-        </button>
-        <button class="btn-sm" onclick="finishZone()">
-          <span class="icon">✅</span> Finish Zone
-        </button>
-        <button class="btn-sm danger-sm" onclick="clearAllZones()">
-          <span class="icon">🗑️</span> Clear All Zones
-        </button>
+
+        <!-- Zone mode radio selector -->
+        <div class="zone-mode-selector">
+          <label class="zone-mode-option selected" id="drawModeLabel" onclick="setZoneMode('draw')">
+            <input type="radio" name="zoneMode" value="draw" checked>
+            <span class="mode-dot"></span>
+            ✏️ Draw Mode
+          </label>
+          <label class="zone-mode-option" id="manualModeLabel" onclick="setZoneMode('manual')">
+            <input type="radio" name="zoneMode" value="manual">
+            <span class="mode-dot"></span>
+            📝 Manual Mode
+          </label>
+        </div>
+
+        <!-- Draw mode panel -->
+        <div id="drawModePanel">
+          <button class="btn-sm" id="drawZoneBtn" onclick="toggleZoneDrawing()">
+            <span class="icon">✏️</span> Create Zone (Click Map)
+          </button>
+          <button class="btn-sm" onclick="finishZone()">
+            <span class="icon">✅</span> Finish Zone
+          </button>
+          <button class="btn-sm danger-sm" onclick="clearAllZones()">
+            <span class="icon">🗑️</span> Clear All Zones
+          </button>
+        </div>
+
+        <!-- Manual mode panel -->
+        <div id="manualModePanel">
+          <div class="manual-error" id="manualError"></div>
+          <div id="manualCoordsWrap" class="manual-coords-wrap"></div>
+          <button class="btn-add-point" onclick="addManualRow()">＋ Add another point</button>
+          <button class="btn-plot-zone" onclick="plotManualZone()">🗺 Plot Zone on Map</button>
+          <button class="btn-sm danger-sm" style="margin-top:6px" onclick="resetManualInputs()">
+            <span class="icon">↺</span> Reset Inputs
+          </button>
+          <button class="btn-sm danger-sm" onclick="clearAllZones()">
+            <span class="icon">🗑️</span> Clear All Zones
+          </button>
+        </div>
+
       </div>
-      <div class="zone-list" id="zoneList"><div class="empty-state"><div class="es-icon">🗺</div>No zones yet.<br>Click "Create Zone" and click the map.</div></div>
+      <div class="zone-list" id="zoneList"><div class="empty-state"><div class="es-icon">🗺</div>No zones yet.</div></div>
     </div>
+
     <!-- Workers -->
     <div class="stab-panel" id="sp-workers">
       <div class="panel-clear-row">
@@ -571,6 +657,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
       <div class="alerts-list" id="alertsList"><div class="empty-state"><div class="es-icon">🔔</div>No alerts yet.</div></div>
     </div>
   </div>
+
   <!-- Map -->
   <div class="admin-map-area">
     <div id="adminMap"></div>
@@ -638,9 +725,17 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
       <div class="zone-status-badge unknown" id="wkZoneStatus">⏳ Waiting for location…</div>
     </div>
 
-    <!-- Worker map -->
+    <!-- Worker map (now shows zones too) -->
     <div class="w-card" style="padding:0;overflow:hidden">
-      <div id="workerMap" style="height:240px;border-radius:12px"></div>
+      <div id="workerMap" style="height:300px;border-radius:12px"></div>
+    </div>
+
+    <!-- Active zones info for worker -->
+    <div class="w-card" id="wkZonesCard">
+      <h3><span>🗺</span> Active Zones</h3>
+      <div id="wkZonesInfo" class="worker-zones-info">
+        <span style="color:var(--muted)">No zones defined by admin yet.</span>
+      </div>
     </div>
 
     <!-- Log -->
@@ -667,8 +762,6 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 
 <!-- Toast notifications -->
 <div class="toast-container" id="toastContainer"></div>
-
-
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -708,68 +801,68 @@ function initDB(){
   });
 }
 
-// Generic DB helpers
-function dbAdd(store, data){ return new Promise((res,rej)=>{ const tx=db.transaction(store,'readwrite'); const req=tx.objectStore(store).add(data); req.onsuccess=()=>res(req.result); req.onerror=()=>rej(req.error); }); }
-function dbPut(store, data){ return new Promise((res,rej)=>{ const tx=db.transaction(store,'readwrite'); const req=tx.objectStore(store).put(data); req.onsuccess=()=>res(req.result); req.onerror=()=>rej(req.error); }); }
-function dbGet(store, key){ return new Promise((res,rej)=>{ const tx=db.transaction(store,'readonly'); const req=tx.objectStore(store).get(key); req.onsuccess=()=>res(req.result); req.onerror=()=>rej(req.error); }); }
-function dbGetAll(store){ return new Promise((res,rej)=>{ const tx=db.transaction(store,'readonly'); const req=tx.objectStore(store).getAll(); req.onsuccess=()=>res(req.result); req.onerror=()=>rej(req.error); }); }
-function dbDelete(store, key){ return new Promise((res,rej)=>{ const tx=db.transaction(store,'readwrite'); const req=tx.objectStore(store).delete(key); req.onsuccess=()=>res(); req.onerror=()=>rej(req.error); }); }
-function dbClear(store){ return new Promise((res,rej)=>{ const tx=db.transaction(store,'readwrite'); const req=tx.objectStore(store).clear(); req.onsuccess=()=>res(); req.onerror=()=>rej(req.error); }); }
+function dbAdd(store,data){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const req=tx.objectStore(store).add(data);req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);})}
+function dbPut(store,data){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const req=tx.objectStore(store).put(data);req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);})}
+function dbGet(store,key){return new Promise((res,rej)=>{const tx=db.transaction(store,'readonly');const req=tx.objectStore(store).get(key);req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);})}
+function dbGetAll(store){return new Promise((res,rej)=>{const tx=db.transaction(store,'readonly');const req=tx.objectStore(store).getAll();req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);})}
+function dbDelete(store,key){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const req=tx.objectStore(store).delete(key);req.onsuccess=()=>res();req.onerror=()=>rej(req.error);})}
+function dbClear(store){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const req=tx.objectStore(store).clear();req.onsuccess=()=>res();req.onerror=()=>rej(req.error);})}
 
 // ── APP STATE ────────────────────────────────────────────────────
-let currentRole = null; // 'admin' | 'worker'
-let currentUser = null;
+let currentRole=null, currentUser=null;
 
 // Admin state
 let adminMap, isDrawingZone=false, currentPolyPoints=[], currentPolyline=null;
 let drawnZones=[], adminZoneLayers=[], workerMarkers={};
 let isTracking=false, trackingInterval=null, alertInterval=null, backendInterval=null;
+let currentZoneMode='draw'; // 'draw' | 'manual'
+let manualRowCount=0;
 
 // Worker state
 let workerMap, workerMarker=null, workerWatchId=null;
 let workerLat=null, workerLng=null, workerStream=null;
 let capturedImageData=null, workerAlertInterval=null;
 let workerApproved=false;
+let workerZoneLayers=[];
 
-// In-memory worker registry (shared between admin & worker via IndexedDB)
-let activeWorkers = {}; // { [userId]: {name, lat, lng, status, lastUpdate, photoStatus} }
+let activeWorkers={};
 
 // ── LOGIN ────────────────────────────────────────────────────────
 function switchLoginTab(tab){
   document.querySelectorAll('.ltab').forEach((t,i)=>t.classList.toggle('active',i===(tab==='admin'?0:1)));
-  document.getElementById('adminLoginForm').style.display = tab==='admin'?'block':'none';
-  document.getElementById('workerLoginForm').style.display = tab==='worker'?'block':'none';
+  document.getElementById('adminLoginForm').style.display=tab==='admin'?'block':'none';
+  document.getElementById('workerLoginForm').style.display=tab==='worker'?'block':'none';
 }
 
 function adminLogin(){
   const u=document.getElementById('adminUser').value.trim();
   const p=document.getElementById('adminPass').value.trim();
-  if(u==='admin'&&p==='admin123'){ currentRole='admin'; showScreen('adminScreen'); initAdminDashboard(); }
+  if(u==='admin'&&p==='admin123'){currentRole='admin';showScreen('adminScreen');initAdminDashboard();}
   else showError('Invalid credentials. Use admin / admin123');
 }
 
 async function workerLogin(){
   const name=document.getElementById('workerName').value.trim();
   const wid=document.getElementById('workerId').value.trim()||'WRK-'+Date.now().toString(36).toUpperCase();
-  if(!name){ showError('Please enter your name'); return; }
-  currentUser = { id: wid, name, photoStatus:'pending', createdAt: new Date().toISOString() };
-  await dbPut('users', currentUser);
+  if(!name){showError('Please enter your name');return;}
+  currentUser={id:wid,name,photoStatus:'pending',createdAt:new Date().toISOString()};
+  await dbPut('users',currentUser);
   currentRole='worker';
   showScreen('workerScreen');
   initWorkerDashboard();
 }
 
-function showError(msg){ const el=document.getElementById('loginError'); el.textContent=msg; el.style.display='block'; }
+function showError(msg){const el=document.getElementById('loginError');el.textContent=msg;el.style.display='block';}
 
 function logout(){
   if(workerWatchId) navigator.geolocation.clearWatch(workerWatchId);
-  if(workerStream){ workerStream.getTracks().forEach(t=>t.stop()); workerStream=null; }
-  clearInterval(trackingInterval); clearInterval(alertInterval); clearInterval(backendInterval);
+  if(workerStream){workerStream.getTracks().forEach(t=>t.stop());workerStream=null;}
+  clearInterval(trackingInterval);clearInterval(alertInterval);clearInterval(backendInterval);
   clearInterval(workerAlertInterval);
-  currentRole=null; currentUser=null; workerApproved=false;
-  // Reset maps
-  if(adminMap){ adminMap.remove(); adminMap=null; }
-  if(workerMap){ workerMap.remove(); workerMap=null; }
+  currentRole=null;currentUser=null;workerApproved=false;
+  if(adminMap){adminMap.remove();adminMap=null;}
+  if(workerMap){workerMap.remove();workerMap=null;}
+  workerZoneLayers=[];
   showScreen('loginScreen');
   showToast('Logged out','Session ended','info');
 }
@@ -786,34 +879,27 @@ function showToast(title,body,type='info',duration=4000){
   t.className=`toast ${type}`;
   t.innerHTML=`<div class="toast-title">${title}</div><div class="toast-body">${body}</div>`;
   c.appendChild(t);
-  setTimeout(()=>{ t.style.animation='fadeOut .3s ease forwards'; setTimeout(()=>t.remove(),300); }, duration);
+  setTimeout(()=>{t.style.animation='fadeOut .3s ease forwards';setTimeout(()=>t.remove(),300);},duration);
 }
 
 // ── ADMIN DASHBOARD ──────────────────────────────────────────────
 async function initAdminDashboard(){
-  // Init map
   await new Promise(r=>setTimeout(r,100));
-  adminMap = L.map('adminMap',{zoomControl:true}).setView([28.6139,77.2090],13);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    attribution:'© OpenStreetMap contributors',
-    maxZoom:19
-  }).addTo(adminMap);
-
-  // Style the map dark
+  adminMap=L.map('adminMap',{zoomControl:true}).setView([28.6139,77.2090],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(adminMap);
   document.getElementById('adminMap').style.filter='invert(90%) hue-rotate(180deg)';
-  adminMap.on('click', onAdminMapClick);
+  adminMap.on('click',onAdminMapClick);
 
-  // Load saved zones
-  drawnZones = await dbGetAll('zones');
+  drawnZones=await dbGetAll('zones');
   drawnZones.forEach(z=>drawZoneOnMap(z));
   updateZoneList();
   updateZoneCount();
 
-  // Clock
-  setInterval(()=>{ document.getElementById('adminClock').textContent=new Date().toLocaleTimeString(); },1000);
+  // Init manual rows
+  initManualRows();
 
-  // Refresh worker data from DB every 1s for near-real-time map updates
-  setInterval(refreshAdminWorkerData, 1000);
+  setInterval(()=>{document.getElementById('adminClock').textContent=new Date().toLocaleTimeString();},1000);
+  setInterval(refreshAdminWorkerData,1000);
 
   showToast('Admin Dashboard','Welcome back, Admin!','success');
 }
@@ -825,32 +911,49 @@ function switchSTab(tab,el){
   document.getElementById('sp-'+tab).classList.add('active');
 }
 
-// ── ZONE DRAWING ─────────────────────────────────────────────────
+// ── ZONE MODE SWITCHING ──────────────────────────────────────────
+function setZoneMode(mode){
+  currentZoneMode=mode;
+  document.getElementById('drawModeLabel').classList.toggle('selected',mode==='draw');
+  document.getElementById('manualModeLabel').classList.toggle('selected',mode==='manual');
+  document.getElementById('drawModePanel').style.display=mode==='draw'?'flex':'none';
+  document.getElementById('manualModePanel').style.display=mode==='manual'?'flex':'none';
+
+  // Cancel draw mode if switching away
+  if(mode==='manual'&&isDrawingZone){
+    isDrawingZone=false;
+    if(currentPolyline){adminMap.removeLayer(currentPolyline);currentPolyline=null;}
+    currentPolyPoints=[];
+    document.getElementById('drawZoneBtn').classList.remove('active-zone');
+    document.getElementById('drawingHint').classList.remove('show');
+    if(adminMap) adminMap.getContainer().style.cursor='';
+  }
+}
+
+// ── ZONE DRAWING (DRAW MODE) ─────────────────────────────────────
 function toggleZoneDrawing(){
   isDrawingZone=!isDrawingZone;
   currentPolyPoints=[];
-  if(currentPolyline){ adminMap.removeLayer(currentPolyline); currentPolyline=null; }
+  if(currentPolyline){adminMap.removeLayer(currentPolyline);currentPolyline=null;}
   const btn=document.getElementById('drawZoneBtn');
   const hint=document.getElementById('drawingHint');
   btn.classList.toggle('active-zone',isDrawingZone);
   hint.classList.toggle('show',isDrawingZone);
-  adminMap.getContainer().style.cursor = isDrawingZone?'crosshair':'';
+  adminMap.getContainer().style.cursor=isDrawingZone?'crosshair':'';
   if(!isDrawingZone) showToast('Drawing cancelled','Zone drawing cancelled','warn');
 }
 
 function onAdminMapClick(e){
-  if(!isDrawingZone) return;
-  currentPolyPoints.push([e.latlng.lat, e.latlng.lng]);
+  if(!isDrawingZone||currentZoneMode!=='draw') return;
+  currentPolyPoints.push([e.latlng.lat,e.latlng.lng]);
   if(currentPolyline) adminMap.removeLayer(currentPolyline);
   if(currentPolyPoints.length>=2){
-    currentPolyline = L.polyline(currentPolyPoints,{color:'#00e5ff',weight:2,dashArray:'6,4'}).addTo(adminMap);
+    currentPolyline=L.polyline(currentPolyPoints,{color:'#00e5ff',weight:2,dashArray:'6,4'}).addTo(adminMap);
   }
-  // Draw closing line if 3+ points
   if(currentPolyPoints.length>=3){
     if(currentPolyline) adminMap.removeLayer(currentPolyline);
-    currentPolyline = L.polygon(currentPolyPoints,{color:'#00e5ff',weight:2,fillOpacity:.1,dashArray:'6,4'}).addTo(adminMap);
+    currentPolyline=L.polygon(currentPolyPoints,{color:'#00e5ff',weight:2,fillOpacity:.1,dashArray:'6,4'}).addTo(adminMap);
   }
-  // Auto-close on first point click (within 20px)
   if(currentPolyPoints.length>3){
     const first=adminMap.latLngToContainerPoint(L.latLng(currentPolyPoints[0]));
     const cur=adminMap.latLngToContainerPoint(e.latlng);
@@ -860,35 +963,151 @@ function onAdminMapClick(e){
 }
 
 async function finishZone(){
-  if(currentPolyPoints.length<3){ showToast('Too few points','Need at least 3 points for a zone','warn'); return; }
+  if(currentPolyPoints.length<3){showToast('Too few points','Need at least 3 points for a zone','warn');return;}
   const zoneName=`Zone ${drawnZones.length+1}`;
-  const zone={ name:zoneName, coordinates:currentPolyPoints, createdAt:new Date().toISOString() };
-  const id = await dbAdd('zones', zone);
+  const zone={name:zoneName,coordinates:currentPolyPoints,createdAt:new Date().toISOString()};
+  const id=await dbAdd('zones',zone);
   zone.id=id;
   drawnZones.push(zone);
   drawZoneOnMap(zone);
-  // Reset drawing
-  if(currentPolyline){ adminMap.removeLayer(currentPolyline); currentPolyline=null; }
+  if(currentPolyline){adminMap.removeLayer(currentPolyline);currentPolyline=null;}
   currentPolyPoints=[];
   isDrawingZone=false;
   document.getElementById('drawZoneBtn').classList.remove('active-zone');
   document.getElementById('drawingHint').classList.remove('show');
   adminMap.getContainer().style.cursor='';
-  updateZoneList(); updateZoneCount();
+  updateZoneList();updateZoneCount();
   showToast('Zone Created',`"${zoneName}" has been saved`,'success');
 }
 
+// ── MANUAL ZONE INPUTS ───────────────────────────────────────────
+function initManualRows(){
+  manualRowCount=0;
+  const wrap=document.getElementById('manualCoordsWrap');
+  wrap.innerHTML='';
+  // Add 3 default rows
+  addManualRow();addManualRow();addManualRow();
+}
+
+function addManualRow(){
+  manualRowCount++;
+  const idx=manualRowCount;
+  const wrap=document.getElementById('manualCoordsWrap');
+  const row=document.createElement('div');
+  row.className='manual-coord-row';
+  row.dataset.rowId=idx;
+  row.innerHTML=`
+    <span class="manual-coord-num">${wrap.children.length+1}</span>
+    <input type="number" step="any" placeholder="Lat (-90 to 90)" class="lat-input" data-row="${idx}">
+    <span class="manual-coord-sep">,</span>
+    <input type="number" step="any" placeholder="Lon (-180 to 180)" class="lng-input" data-row="${idx}">
+    <button class="manual-remove-btn" onclick="removeManualRow(this)" title="Remove point">✕</button>
+  `;
+  wrap.appendChild(row);
+  updateManualRowNumbers();
+  updateRemoveBtns();
+}
+
+function removeManualRow(btn){
+  const wrap=document.getElementById('manualCoordsWrap');
+  const rowCount=wrap.children.length;
+  if(rowCount<=3){
+    showManualError('Minimum 3 points required for a polygon zone.');
+    return;
+  }
+  const row=btn.closest('.manual-coord-row');
+  row.remove();
+  updateManualRowNumbers();
+  updateRemoveBtns();
+  hideManualError();
+}
+
+function updateManualRowNumbers(){
+  const wrap=document.getElementById('manualCoordsWrap');
+  Array.from(wrap.children).forEach((row,i)=>{
+    const numEl=row.querySelector('.manual-coord-num');
+    if(numEl) numEl.textContent=i+1;
+  });
+}
+
+function updateRemoveBtns(){
+  const wrap=document.getElementById('manualCoordsWrap');
+  const btns=wrap.querySelectorAll('.manual-remove-btn');
+  btns.forEach(b=>b.disabled=wrap.children.length<=3);
+}
+
+function showManualError(msg){
+  const el=document.getElementById('manualError');
+  el.textContent=msg;el.classList.add('show');
+}
+function hideManualError(){
+  document.getElementById('manualError').classList.remove('show');
+}
+
+function resetManualInputs(){
+  hideManualError();
+  initManualRows();
+  showToast('Inputs Reset','Manual coordinate fields cleared','info');
+}
+
+async function plotManualZone(){
+  hideManualError();
+  const wrap=document.getElementById('manualCoordsWrap');
+  const rows=Array.from(wrap.children);
+  const coords=[];
+  let valid=true;
+
+  rows.forEach(row=>{
+    const latIn=row.querySelector('.lat-input');
+    const lngIn=row.querySelector('.lng-input');
+    latIn.classList.remove('invalid');
+    lngIn.classList.remove('invalid');
+    const lat=parseFloat(latIn.value);
+    const lng=parseFloat(lngIn.value);
+
+    if(latIn.value===''||isNaN(lat)){latIn.classList.add('invalid');valid=false;return;}
+    if(lngIn.value===''||isNaN(lng)){lngIn.classList.add('invalid');valid=false;return;}
+    if(lat<-90||lat>90){latIn.classList.add('invalid');valid=false;return;}
+    if(lng<-180||lng>180){lngIn.classList.add('invalid');valid=false;return;}
+    coords.push([lat,lng]);
+  });
+
+  if(!valid){showManualError('Please fill all fields with valid coordinates. Lat: -90 to 90, Lon: -180 to 180.');return;}
+  if(coords.length<3){showManualError('Need at least 3 valid coordinate pairs.');return;}
+
+  // Save and draw
+  const zoneName=`Zone ${drawnZones.length+1}`;
+  const zone={name:zoneName+' (manual)',coordinates:coords,createdAt:new Date().toISOString()};
+  const id=await dbAdd('zones',zone);
+  zone.id=id;
+  drawnZones.push(zone);
+  drawZoneOnMap(zone);
+
+  // Fit map to zone bounds
+  if(adminMap){
+    const poly=L.polygon(coords);
+    adminMap.fitBounds(poly.getBounds(),{padding:[40,40]});
+  }
+
+  updateZoneList();updateZoneCount();
+  showToast('Zone Plotted',`"${zone.name}" created from manual input`,'success');
+
+  // Reset the inputs after successful plot
+  resetManualInputs();
+}
+
+// ── ZONE RENDERING ───────────────────────────────────────────────
 function drawZoneOnMap(zone){
-  const poly = L.polygon(zone.coordinates,{
-    color:'#00e5ff', weight:2, fillColor:'#00e5ff', fillOpacity:.08
+  const poly=L.polygon(zone.coordinates,{
+    color:'#00e5ff',weight:2,fillColor:'#00e5ff',fillOpacity:.08
   }).addTo(adminMap);
   poly.bindPopup(`<b>${zone.name}</b><br><small style="color:#5a6480">${new Date(zone.createdAt).toLocaleString()}</small>`);
-  adminZoneLayers.push({id:zone.id, layer:poly});
+  adminZoneLayers.push({id:zone.id,layer:poly});
 }
 
 function updateZoneList(){
   const el=document.getElementById('zoneList');
-  if(!drawnZones.length){ el.innerHTML='<div class="empty-state"><div class="es-icon">🗺</div>No zones yet.<br>Click "Create Zone" and click the map.</div>'; return; }
+  if(!drawnZones.length){el.innerHTML='<div class="empty-state"><div class="es-icon">🗺</div>No zones yet.<br>Use Draw or Manual mode.</div>';return;}
   el.innerHTML=drawnZones.map(z=>`
     <div class="zone-item">
       <div>
@@ -903,8 +1122,8 @@ async function deleteZone(id){
   await dbDelete('zones',id);
   drawnZones=drawnZones.filter(z=>z.id!==id);
   const li=adminZoneLayers.find(l=>l.id===id);
-  if(li){ adminMap.removeLayer(li.layer); adminZoneLayers=adminZoneLayers.filter(l=>l.id!==id); }
-  updateZoneList(); updateZoneCount();
+  if(li){adminMap.removeLayer(li.layer);adminZoneLayers=adminZoneLayers.filter(l=>l.id!==id);}
+  updateZoneList();updateZoneCount();
   showToast('Zone Deleted','Zone has been removed','warn');
 }
 
@@ -913,9 +1132,9 @@ async function clearAllZones(){
   drawnZones=[];
   adminZoneLayers.forEach(l=>adminMap.removeLayer(l.layer));
   adminZoneLayers=[];
-  if(currentPolyline){ adminMap.removeLayer(currentPolyline); currentPolyline=null; }
+  if(currentPolyline){adminMap.removeLayer(currentPolyline);currentPolyline=null;}
   currentPolyPoints=[];
-  updateZoneList(); updateZoneCount();
+  updateZoneList();updateZoneCount();
   showToast('Cleared','All zones removed','warn');
 }
 
@@ -935,8 +1154,8 @@ function startAdminTracking(){
 
 function stopAdminTracking(){
   isTracking=false;
-  clearInterval(alertInterval); alertInterval=null;
-  clearInterval(backendInterval); backendInterval=null;
+  clearInterval(alertInterval);alertInterval=null;
+  clearInterval(backendInterval);backendInterval=null;
   document.getElementById('trackingStatus').innerHTML='<span style="color:var(--muted)">⏸ Not tracking</span>';
   document.getElementById('trackingDot').style.cssText='background:var(--muted);box-shadow:none';
   document.getElementById('startTrackBtn').classList.remove('tracking');
@@ -954,20 +1173,18 @@ function clearAdminMap(){
 }
 
 async function refreshAdminWorkerData(){
-  const users = await dbGetAll('users');
-  const logs = await dbGetAll('locationLogs');
-  const photos = await dbGetAll('photos');
+  const users=await dbGetAll('users');
+  const logs=await dbGetAll('locationLogs');
+  const photos=await dbGetAll('photos');
 
-  // Build latest location per user
   const latestLoc={};
-  logs.forEach(l=>{ if(!latestLoc[l.userId]||l.timestamp>latestLoc[l.userId].timestamp) latestLoc[l.userId]=l; });
+  logs.forEach(l=>{if(!latestLoc[l.userId]||l.timestamp>latestLoc[l.userId].timestamp) latestLoc[l.userId]=l;});
 
-  // Update active workers — include accuracy for circle rendering
   users.forEach(u=>{
     const loc=latestLoc[u.id];
     activeWorkers[u.id]={
-      name:u.name, id:u.id,
-      lat:loc?loc.latitude:null, lng:loc?loc.longitude:null,
+      name:u.name,id:u.id,
+      lat:loc?loc.latitude:null,lng:loc?loc.longitude:null,
       accuracy:loc?loc.accuracy:null,
       status:loc?loc.status:'unknown',
       lastUpdate:loc?loc.timestamp:null,
@@ -975,94 +1192,51 @@ async function refreshAdminWorkerData(){
     };
   });
 
-  // Update map markers — always show ALL workers with location, regardless of zone status
   Object.entries(activeWorkers).forEach(([uid,w])=>{
-    if(!w.lat||!w.lng) return; // skip only if no GPS fix yet
-
-    const isIn  = w.status==='inside';
-    const isOut = w.status==='outside';
-    // Color: green=inside, red=outside, yellow=unknown/no zones
-    const color = isIn?'#00e676': isOut?'#ff4b6e':'#ffab40';
-    const glow  = isIn?'rgba(0,230,118,.7)': isOut?'rgba(255,75,110,.7)':'rgba(255,171,64,.7)';
-    const label = isIn?'INSIDE': isOut?'OUTSIDE':'NO ZONE';
-    const now   = w.lastUpdate ? new Date(w.lastUpdate).toLocaleTimeString() : '—';
-
-    // Rich icon with name label and pulsing ring for outside workers
-    const pulseRing = isOut
-      ? `<div style="position:absolute;inset:-6px;border-radius:50%;border:2px solid #ff4b6e;animation:pulse 1.2s infinite;opacity:.6"></div>`
-      : '';
-
-    const icon = L.divIcon({
+    if(!w.lat||!w.lng) return;
+    const isIn=w.status==='inside';
+    const isOut=w.status==='outside';
+    const color=isIn?'#00e676':isOut?'#ff4b6e':'#ffab40';
+    const glow=isIn?'rgba(0,230,118,.7)':isOut?'rgba(255,75,110,.7)':'rgba(255,171,64,.7)';
+    const label=isIn?'INSIDE':isOut?'OUTSIDE':'NO ZONE';
+    const now=w.lastUpdate?new Date(w.lastUpdate).toLocaleTimeString():'—';
+    const pulseRing=isOut?`<div style="position:absolute;inset:-6px;border-radius:50%;border:2px solid #ff4b6e;animation:pulse 1.2s infinite;opacity:.6"></div>`:'';
+    const icon=L.divIcon({
       className:'',
       html:`<div style="position:relative;display:flex;flex-direction:column;align-items:center">
         ${pulseRing}
-        <div style="
-          width:40px;height:40px;border-radius:50%;
-          background:${color};border:2.5px solid #fff;
-          display:flex;align-items:center;justify-content:center;
-          font-size:18px;box-shadow:0 0 16px ${glow};
-          position:relative;z-index:1;
-        ">👷</div>
-        <div style="
-          background:rgba(10,12,16,.85);border:1px solid ${color};
-          border-radius:4px;padding:2px 6px;margin-top:3px;
-          font-family:monospace;font-size:10px;color:${color};
-          white-space:nowrap;font-weight:700;letter-spacing:.04em;
-        ">${w.name}</div>
-        <div style="
-          background:${color};border-radius:3px;padding:1px 5px;
-          font-family:monospace;font-size:9px;color:#000;font-weight:700;
-          white-space:nowrap;margin-top:1px;
-        ">${label}</div>
+        <div style="width:40px;height:40px;border-radius:50%;background:${color};border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px ${glow};position:relative;z-index:1;">👷</div>
+        <div style="background:rgba(10,12,16,.85);border:1px solid ${color};border-radius:4px;padding:2px 6px;margin-top:3px;font-family:monospace;font-size:10px;color:${color};white-space:nowrap;font-weight:700;letter-spacing:.04em;">${w.name}</div>
+        <div style="background:${color};border-radius:3px;padding:1px 5px;font-family:monospace;font-size:9px;color:#000;font-weight:700;white-space:nowrap;margin-top:1px;">${label}</div>
       </div>`,
-      iconSize:[80,70], iconAnchor:[40,40]
+      iconSize:[80,70],iconAnchor:[40,40]
     });
-
-    // Popup with full live info
-    const popupHtml=`
-      <div style="font-family:'Space Mono',monospace;min-width:200px">
-        <div style="font-size:14px;font-weight:700;margin-bottom:6px">👷 ${w.name}</div>
-        <div style="font-size:11px;margin-bottom:4px">
-          Status: <span style="color:${color};font-weight:700">${label}</span>
-        </div>
-        <div style="font-size:10px;color:#5a6480;line-height:1.8">
-          📍 Lat: ${w.lat.toFixed(6)}<br>
-          📍 Lng: ${w.lng.toFixed(6)}<br>
-          🕐 ${now}<br>
-          📸 Photo: <span style="color:${w.photoStatus==='approved'?'#00e676':w.photoStatus==='rejected'?'#ff4b6e':'#ffab40'}">${(w.photoStatus||'none').toUpperCase()}</span>
-        </div>
-      </div>`;
-
+    const popupHtml=`<div style="font-family:'Space Mono',monospace;min-width:200px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:6px">👷 ${w.name}</div>
+      <div style="font-size:11px;margin-bottom:4px">Status: <span style="color:${color};font-weight:700">${label}</span></div>
+      <div style="font-size:10px;color:#5a6480;line-height:1.8">
+        📍 Lat: ${w.lat.toFixed(6)}<br>📍 Lng: ${w.lng.toFixed(6)}<br>🕐 ${now}<br>
+        📸 Photo: <span style="color:${w.photoStatus==='approved'?'#00e676':w.photoStatus==='rejected'?'#ff4b6e':'#ffab40'}">${(w.photoStatus||'none').toUpperCase()}</span>
+      </div></div>`;
     if(workerMarkers[uid]){
-      workerMarkers[uid].setLatLng([w.lat, w.lng]);
-      workerMarkers[uid].setIcon(icon);
-      // Always update popup content so coords refresh
+      workerMarkers[uid].setLatLng([w.lat,w.lng]);workerMarkers[uid].setIcon(icon);
       workerMarkers[uid].getPopup()?.setContent(popupHtml);
     } else {
-      workerMarkers[uid] = L.marker([w.lat, w.lng],{icon})
-        .addTo(adminMap)
-        .bindPopup(popupHtml, {maxWidth:240});
+      workerMarkers[uid]=L.marker([w.lat,w.lng],{icon}).addTo(adminMap).bindPopup(popupHtml,{maxWidth:240});
     }
-
-    // Draw/update accuracy circle (stored on marker object)
     if(w.accuracy){
       if(workerMarkers[uid]._accCircle){
         workerMarkers[uid]._accCircle.setLatLng([w.lat,w.lng]).setRadius(w.accuracy);
       } else {
-        workerMarkers[uid]._accCircle = L.circle([w.lat,w.lng],{
-          radius: w.accuracy, color:color, fillColor:color,
-          fillOpacity:.06, weight:1, dashArray:'4,3'
+        workerMarkers[uid]._accCircle=L.circle([w.lat,w.lng],{
+          radius:w.accuracy,color:color,fillColor:color,fillOpacity:.06,weight:1,dashArray:'4,3'
         }).addTo(adminMap);
         workerMarkers[uid]._accCircle.bringToBack();
       }
     }
   });
 
-  updateWorkerList();
-  updateCounters();
-  renderPhotoList(photos, users);
-
-  // Alerts for outside workers (every 1 min if tracking)
+  updateWorkerList();updateCounters();renderPhotoList(photos,users);
   if(isTracking) checkAndAlert();
 }
 
@@ -1070,16 +1244,14 @@ function updateWorkerList(){
   const el=document.getElementById('workerList');
   const workers=Object.values(activeWorkers);
   document.getElementById('activeCount').textContent=workers.length;
-  if(!workers.length){ el.innerHTML='<div class="empty-state"><div class="es-icon">👷</div>No workers active yet.</div>'; return; }
+  if(!workers.length){el.innerHTML='<div class="empty-state"><div class="es-icon">👷</div>No workers active yet.</div>';return;}
   el.innerHTML=workers.map(w=>`
     <div class="worker-card">
       <div class="worker-card-header">
         <div class="worker-avatar"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px">👷</div></div>
         <div class="worker-info">
           <div class="worker-name">${w.name}</div>
-          <div class="worker-status ${w.status}">
-            ${w.status==='inside'?'✅ Inside Zone':w.status==='outside'?'⚠️ Outside Zone':'⏳ Waiting'}
-          </div>
+          <div class="worker-status ${w.status}">${w.status==='inside'?'✅ Inside Zone':w.status==='outside'?'⚠️ Outside Zone':'⏳ Waiting'}</div>
         </div>
         <div class="status-dot ${w.status==='inside'?'dot-green':w.status==='outside'?'dot-red':'dot-yellow'}"></div>
       </div>
@@ -1106,7 +1278,7 @@ async function checkAndAlert(){
     if(w.status==='outside'){
       if(!lastAlertTime[uid]||now-lastAlertTime[uid]>=60000){
         lastAlertTime[uid]=now;
-        const alert={userId:uid, message:`⚠️ ${w.name} is OUTSIDE the zone`, timestamp:new Date().toISOString()};
+        const alert={userId:uid,message:`⚠️ ${w.name} is OUTSIDE the zone`,timestamp:new Date().toISOString()};
         await dbAdd('alerts',alert);
         showToast('⚠️ Alert',`${w.name} is outside the zone`,'danger',8000);
         renderAlerts();
@@ -1118,7 +1290,7 @@ async function checkAndAlert(){
 async function renderAlerts(){
   const alerts=await dbGetAll('alerts');
   const el=document.getElementById('alertsList');
-  if(!alerts.length){ el.innerHTML='<div class="empty-state"><div class="es-icon">🔔</div>No alerts yet.</div>'; return; }
+  if(!alerts.length){el.innerHTML='<div class="empty-state"><div class="es-icon">🔔</div>No alerts yet.</div>';return;}
   el.innerHTML=[...alerts].reverse().slice(0,50).map(a=>`
     <div class="alert-item ${a.message.includes('OUTSIDE')?'':'inside-alert'}">
       <div class="alert-msg">${a.message}</div>
@@ -1126,9 +1298,9 @@ async function renderAlerts(){
     </div>`).join('');
 }
 
-function renderPhotoList(photos, users){
+function renderPhotoList(photos,users){
   const el=document.getElementById('photoList');
-  if(!photos.length){ el.innerHTML='<div class="empty-state"><div class="es-icon">📷</div>No photos submitted yet.</div>'; return; }
+  if(!photos.length){el.innerHTML='<div class="empty-state"><div class="es-icon">📷</div>No photos submitted yet.</div>';return;}
   const pending=photos.filter(p=>p.status==='pending');
   const rest=photos.filter(p=>p.status!=='pending');
   const sorted=[...pending,...rest].reverse().slice(0,20);
@@ -1145,46 +1317,42 @@ function renderPhotoList(photos, users){
           <button class="approve-btn" onclick="approvePhoto(${p.id},'${p.userId}')">✅ Approve</button>
           <button class="reject-btn" onclick="rejectPhoto(${p.id},'${p.userId}')">✕ Reject</button>
         </div>`:''}
-      </div>
-    </div>`;
+      </div></div>`;
   }).join('');
 }
 
-async function approvePhoto(photoId, userId){
+async function approvePhoto(photoId,userId){
   const photo=await dbGet('photos',photoId);
-  if(photo){ photo.status='approved'; await dbPut('photos',photo); }
+  if(photo){photo.status='approved';await dbPut('photos',photo);}
   const user=await dbGet('users',userId);
-  if(user){ user.photoStatus='approved'; await dbPut('users',user); }
+  if(user){user.photoStatus='approved';await dbPut('users',user);}
   showToast('Photo Approved','Worker tracking is now active','success');
   refreshAdminWorkerData();
 }
 
-async function rejectPhoto(photoId, userId){
+async function rejectPhoto(photoId,userId){
   const photo=await dbGet('photos',photoId);
-  if(photo){ photo.status='rejected'; await dbPut('photos',photo); }
+  if(photo){photo.status='rejected';await dbPut('photos',photo);}
   const user=await dbGet('users',userId);
-  if(user){ user.photoStatus='rejected'; await dbPut('users',user); }
+  if(user){user.photoStatus='rejected';await dbPut('users',user);}
   showToast('Photo Rejected','Photo has been rejected','warn');
   refreshAdminWorkerData();
 }
 
 // ── POINT-IN-POLYGON ─────────────────────────────────────────────
-function pointInPolygon(lat, lng, polygon){
-  // Ray-casting algorithm
+function pointInPolygon(lat,lng,polygon){
   let inside=false;
-  for(let i=0,j=polygon.length-1; i<polygon.length; j=i++){
-    const xi=polygon[i][0], yi=polygon[i][1];
-    const xj=polygon[j][0], yj=polygon[j][1];
+  for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){
+    const xi=polygon[i][0],yi=polygon[i][1];
+    const xj=polygon[j][0],yj=polygon[j][1];
     const intersect=((yi>lng)!==(yj>lng))&&(lat<(xj-xi)*(lng-yi)/(yj-yi)+xi);
     if(intersect) inside=!inside;
   }
   return inside;
 }
 
-function isWorkerInsideAnyZone(lat, lng){
-  for(const zone of drawnZones){
-    if(pointInPolygon(lat,lng,zone.coordinates)) return true;
-  }
+function isWorkerInsideAnyZone(lat,lng){
+  for(const zone of drawnZones){if(pointInPolygon(lat,lng,zone.coordinates)) return true;}
   return false;
 }
 
@@ -1193,26 +1361,56 @@ async function initWorkerDashboard(){
   document.getElementById('wkNameDisplay').textContent=currentUser.name;
   document.getElementById('wkIdBadge').textContent='ID: '+currentUser.id;
 
-  // Init map
   await new Promise(r=>setTimeout(r,100));
-  workerMap = L.map('workerMap').setView([28.6139,77.2090],15);
+  workerMap=L.map('workerMap').setView([28.6139,77.2090],15);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(workerMap);
   document.getElementById('workerMap').style.filter='invert(90%) hue-rotate(180deg)';
 
-  // Check photo status periodically
-  setInterval(checkWorkerPhotoStatus, 5000);
+  // Load and display zones on worker map
+  await refreshWorkerZones();
+
+  // Refresh zones on worker map every 5s (in case admin creates zones after worker logs in)
+  setInterval(refreshWorkerZones,5000);
+
+  setInterval(checkWorkerPhotoStatus,5000);
   checkWorkerPhotoStatus();
-
-  // Start location tracking
   startWorkerTracking();
-
-  // Alert check every 1 min
-  workerAlertInterval=setInterval(checkWorkerOutsideAlert, 60000);
-
-  // Log welcome
+  workerAlertInterval=setInterval(checkWorkerOutsideAlert,60000);
   addWorkerLog('✅ Session started. Camera and location needed.');
-
   showToast('Welcome '+currentUser.name,'Please capture a photo to begin','info');
+}
+
+// ── WORKER ZONE DISPLAY ──────────────────────────────────────────
+async function refreshWorkerZones(){
+  const zones=await dbGetAll('zones');
+
+  // Remove old zone layers from worker map
+  workerZoneLayers.forEach(l=>{if(workerMap) workerMap.removeLayer(l);});
+  workerZoneLayers=[];
+
+  // Draw zones on worker map
+  zones.forEach(zone=>{
+    if(!workerMap) return;
+    const poly=L.polygon(zone.coordinates,{
+      color:'#00e5ff',weight:2,fillColor:'#00e5ff',fillOpacity:.1,dashArray:'8,4'
+    }).addTo(workerMap);
+    poly.bindPopup(`<b style="font-family:monospace;font-size:13px">📍 ${zone.name}</b><br><small style="color:#5a6480;font-family:monospace">${zone.coordinates.length} boundary points</small>`);
+    workerZoneLayers.push(poly);
+  });
+
+  // Update zones info card
+  const infoEl=document.getElementById('wkZonesInfo');
+  if(!zones.length){
+    infoEl.innerHTML='<span style="color:var(--muted)">No zones defined by admin yet.</span>';
+  } else {
+    infoEl.innerHTML=`
+      <div style="color:var(--text);font-size:11px;margin-bottom:8px;">
+        ${zones.length} active zone${zones.length!==1?'s':''} defined:
+      </div>
+      ${zones.map(z=>`<span class="worker-zone-pill">📍 ${z.name} <span style="color:var(--muted)">(${z.coordinates.length}pts)</span></span>`).join('')}
+      <div style="margin-top:8px;color:var(--muted);font-size:10px;">Zones are shown as blue polygons on your map above.</div>
+    `;
+  }
 }
 
 async function checkWorkerPhotoStatus(){
@@ -1234,75 +1432,68 @@ async function checkWorkerPhotoStatus(){
   }
 }
 
-// Worker location tracking
 function startWorkerTracking(){
-  if(!navigator.geolocation){ showToast('Error','Geolocation not supported','danger'); return; }
+  if(!navigator.geolocation){showToast('Error','Geolocation not supported','danger');return;}
   addWorkerLog('📍 Requesting location permission…');
-  workerWatchId = navigator.geolocation.watchPosition(
-    pos=>{ onWorkerPosition(pos); },
-    err=>{ addWorkerLog('❌ Location error: '+err.message); showToast('Location Error',err.message,'danger'); },
-    { enableHighAccuracy:true, timeout:10000, maximumAge:1000 }
+  workerWatchId=navigator.geolocation.watchPosition(
+    pos=>{onWorkerPosition(pos);},
+    err=>{addWorkerLog('❌ Location error: '+err.message);showToast('Location Error',err.message,'danger');},
+    {enableHighAccuracy:true,timeout:10000,maximumAge:1000}
   );
 }
 
-let lastLocSave=0, lastBackendUpdate=0;
+let lastLocSave=0,lastBackendUpdate=0;
 async function onWorkerPosition(pos){
-  const {latitude:lat, longitude:lng, accuracy} = pos.coords;
-  workerLat=lat; workerLng=lng;
+  const {latitude:lat,longitude:lng,accuracy}=pos.coords;
+  workerLat=lat;workerLng=lng;
   const now=Date.now();
 
-  // Update UI on every GPS callback (~1s)
   document.getElementById('wkLat').textContent=lat.toFixed(6);
   document.getElementById('wkLng').textContent=lng.toFixed(6);
   document.getElementById('wkAcc').textContent='+-'+accuracy.toFixed(0)+'m';
   document.getElementById('wkTime').textContent=new Date().toLocaleTimeString();
 
-  // Always check zone status on every position update
   const zones=await dbGetAll('zones');
   let insideAny=false;
-  for(const z of zones){ if(pointInPolygon(lat,lng,z.coordinates)){ insideAny=true; break; } }
-  const status = zones.length>0 ? (insideAny?'inside':'outside') : 'unknown';
+  for(const z of zones){if(pointInPolygon(lat,lng,z.coordinates)){insideAny=true;break;}}
+  const status=zones.length>0?(insideAny?'inside':'outside'):'unknown';
 
-  // Update zone status badge immediately
   const badge=document.getElementById('wkZoneStatus');
   if(status==='inside'){
     badge.className='zone-status-badge inside';
-    badge.textContent='You are INSIDE the designated zone';
+    badge.textContent='✅ You are INSIDE the designated zone';
   } else if(status==='outside'){
     badge.className='zone-status-badge outside';
-    badge.textContent='You are OUTSIDE the zone! Please return.';
+    badge.textContent='⚠️ You are OUTSIDE the zone! Please return.';
   } else {
     badge.className='zone-status-badge unknown';
     badge.textContent='No zones defined by admin yet';
   }
 
-  // Update worker own map with color-coded marker
   if(workerMap){
-    const color = status==='inside'?'#00e676': status==='outside'?'#ff4b6e':'#00e5ff';
-    const glow  = status==='inside'?'rgba(0,230,118,.6)': status==='outside'?'rgba(255,75,110,.6)':'rgba(0,229,255,.6)';
+    const color=status==='inside'?'#00e676':status==='outside'?'#ff4b6e':'#00e5ff';
+    const glow=status==='inside'?'rgba(0,230,118,.6)':status==='outside'?'rgba(255,75,110,.6)':'rgba(0,229,255,.6)';
     const icon=L.divIcon({
       className:'',
       html:'<div style="width:32px;height:32px;background:'+color+';border:2.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 16px '+glow+'">'+String.fromCodePoint(0x1F477)+'</div>',
-      iconSize:[32,32], iconAnchor:[16,16]
+      iconSize:[32,32],iconAnchor:[16,16]
     });
-    if(workerMarker){ workerMarker.setLatLng([lat,lng]); workerMarker.setIcon(icon); }
-    else { workerMarker=L.marker([lat,lng],{icon}).addTo(workerMap).bindPopup(currentUser.name); }
+    if(workerMarker){workerMarker.setLatLng([lat,lng]);workerMarker.setIcon(icon);}
+    else{workerMarker=L.marker([lat,lng],{icon}).addTo(workerMap).bindPopup(currentUser.name);}
     workerMap.setView([lat,lng],16);
   }
 
-  // Save to IndexedDB every 1s so admin map refreshes quickly
   if(now-lastLocSave>1000){
     lastLocSave=now;
     await dbAdd('locationLogs',{
       userId:currentUser.id,
-      latitude:lat, longitude:lng,
-      accuracy, status,
+      latitude:lat,longitude:lng,
+      accuracy,status,
       timestamp:new Date().toISOString()
     });
   }
 
-  // Backend sync log every 2 min when inside zone
-  if(insideAny && now-lastBackendUpdate>120000){
+  if(insideAny&&now-lastBackendUpdate>120000){
     lastBackendUpdate=now;
     addWorkerLog('Backend sync -- inside zone @ '+new Date().toLocaleTimeString());
   }
@@ -1317,8 +1508,7 @@ async function checkWorkerOutsideAlert(){
     document.getElementById('wkAlertBanner').classList.add('show');
     showToast('⚠️ Zone Alert','You are outside the designated zone!','danger',10000);
     addWorkerLog('⚠️ ALERT: You are outside the zone!');
-    // Save alert
-    await dbAdd('alerts',{ userId:currentUser.id, message:`⚠️ ${currentUser.name} is OUTSIDE the zone`, timestamp:new Date().toISOString() });
+    await dbAdd('alerts',{userId:currentUser.id,message:`⚠️ ${currentUser.name} is OUTSIDE the zone`,timestamp:new Date().toISOString()});
     setTimeout(()=>document.getElementById('wkAlertBanner').classList.remove('show'),15000);
   }
 }
@@ -1335,8 +1525,7 @@ async function openCamera(){
   try{
     workerStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
     const vid=document.getElementById('cameraPreview');
-    vid.srcObject=workerStream;
-    vid.style.display='block';
+    vid.srcObject=workerStream;vid.style.display='block';
     document.getElementById('shootBtn').style.display='block';
     document.getElementById('capturedPreview').style.display='none';
     document.getElementById('sendPhotoBtn').style.display='none';
@@ -1350,38 +1539,28 @@ async function openCamera(){
 function capturePhoto(){
   const vid=document.getElementById('cameraPreview');
   const canvas=document.getElementById('captureCanvas');
-  canvas.width=vid.videoWidth||640;
-  canvas.height=vid.videoHeight||480;
+  canvas.width=vid.videoWidth||640;canvas.height=vid.videoHeight||480;
   const ctx=canvas.getContext('2d');
   ctx.drawImage(vid,0,0);
-  // Add timestamp overlay
   const ts=new Date().toLocaleString();
   ctx.fillStyle='rgba(0,0,0,.55)';
   ctx.fillRect(0,canvas.height-36,canvas.width,36);
-  ctx.fillStyle='#fff';
-  ctx.font='13px monospace';
+  ctx.fillStyle='#fff';ctx.font='13px monospace';
   ctx.fillText(`📍 ${workerLat?.toFixed(4)||'—'}, ${workerLng?.toFixed(4)||'—'}  ·  ${ts}`,10,canvas.height-12);
   capturedImageData=canvas.toDataURL('image/jpeg',0.7);
-  // Show preview
   const preview=document.getElementById('capturedPreview');
-  preview.src=capturedImageData;
-  preview.style.display='block';
+  preview.src=capturedImageData;preview.style.display='block';
   document.getElementById('sendPhotoBtn').style.display='block';
-  // Stop camera
-  workerStream.getTracks().forEach(t=>t.stop()); workerStream=null;
-  vid.style.display='none';
-  document.getElementById('shootBtn').style.display='none';
+  workerStream.getTracks().forEach(t=>t.stop());workerStream=null;
+  vid.style.display='none';document.getElementById('shootBtn').style.display='none';
   addWorkerLog('📸 Photo captured');
 }
 
 async function sendPhotoToAdmin(){
-  if(!capturedImageData){ showToast('No Photo','Please capture a photo first','warn'); return; }
+  if(!capturedImageData){showToast('No Photo','Please capture a photo first','warn');return;}
   const photo={
-    userId:currentUser.id,
-    imageData:capturedImageData,
-    timestamp:new Date().toISOString(),
-    latitude:workerLat, longitude:workerLng,
-    status:'pending'
+    userId:currentUser.id,imageData:capturedImageData,
+    timestamp:new Date().toISOString(),latitude:workerLat,longitude:workerLng,status:'pending'
   };
   await dbAdd('photos',photo);
   showToast('Photo Sent','Your photo has been sent for admin approval','success');
@@ -1392,132 +1571,92 @@ async function sendPhotoToAdmin(){
 }
 
 // ── CLEAR DATA (ADMIN ONLY) ──────────────────────────────────────
-let pendingClearTarget = null;
+let pendingClearTarget=null;
 
-const CLEAR_CONFIG = {
-  all: {
-    icon: '☢️',
-    title: 'Clear ALL Data',
-    body: 'This will permanently delete every record in the database. Workers will need to re-register.',
-    items: [
-      { label: 'All Zones', icon: '📍' },
-      { label: 'All Workers / Users', icon: '👷' },
-      { label: 'All Location Logs', icon: '🗺' },
-      { label: 'All Alerts', icon: '🔔' },
-      { label: 'All Photos', icon: '📷' },
-    ],
-    confirmLabel: '🗑 Wipe Everything',
-  },
-  workers: {
-    icon: '👷',
-    title: 'Clear Workers',
-    body: 'All worker profiles and their location logs will be removed.',
-    items: [
-      { label: 'All Users / Workers', icon: '👷' },
-      { label: 'All Location Logs', icon: '🗺' },
-    ],
-    confirmLabel: '🗑 Clear Workers',
-  },
-  photos: {
-    icon: '📷',
-    title: 'Clear Photos',
-    body: 'All submitted photos will be permanently deleted.',
-    items: [{ label: 'All Photos', icon: '📷' }],
-    confirmLabel: '🗑 Clear Photos',
-  },
-  alerts: {
-    icon: '🔔',
-    title: 'Clear Alerts',
-    body: 'All alert history will be removed.',
-    items: [{ label: 'All Alerts', icon: '🔔' }],
-    confirmLabel: '🗑 Clear Alerts',
-  },
-  logs: {
-    icon: '🗺',
-    title: 'Clear Location Logs',
-    body: 'All location history will be removed.',
-    items: [{ label: 'All Location Logs', icon: '🗺' }],
-    confirmLabel: '🗑 Clear Logs',
-  },
+const CLEAR_CONFIG={
+  all:{icon:'☢️',title:'Clear ALL Data',body:'This will permanently delete every record in the database. Workers will need to re-register.',
+    items:[{label:'All Zones',icon:'📍'},{label:'All Workers / Users',icon:'👷'},{label:'All Location Logs',icon:'🗺'},{label:'All Alerts',icon:'🔔'},{label:'All Photos',icon:'📷'}],
+    confirmLabel:'🗑 Wipe Everything'},
+  workers:{icon:'👷',title:'Clear Workers',body:'All worker profiles and their location logs will be removed.',
+    items:[{label:'All Users / Workers',icon:'👷'},{label:'All Location Logs',icon:'🗺'}],
+    confirmLabel:'🗑 Clear Workers'},
+  photos:{icon:'📷',title:'Clear Photos',body:'All submitted photos will be permanently deleted.',
+    items:[{label:'All Photos',icon:'📷'}],confirmLabel:'🗑 Clear Photos'},
+  alerts:{icon:'🔔',title:'Clear Alerts',body:'All alert history will be removed.',
+    items:[{label:'All Alerts',icon:'🔔'}],confirmLabel:'🗑 Clear Alerts'},
+  logs:{icon:'🗺',title:'Clear Location Logs',body:'All location history will be removed.',
+    items:[{label:'All Location Logs',icon:'🗺'}],confirmLabel:'🗑 Clear Logs'},
 };
 
-function confirmClear(target) {
-  pendingClearTarget = target;
-  const cfg = CLEAR_CONFIG[target];
-  document.getElementById('modalIcon').textContent = cfg.icon;
-  document.getElementById('modalTitle').textContent = cfg.title;
-  document.getElementById('modalBody').textContent = cfg.body;
-  document.getElementById('modalConfirmBtn').textContent = cfg.confirmLabel;
-  document.getElementById('modalChecklist').innerHTML = cfg.items.map(i =>
+function confirmClear(target){
+  pendingClearTarget=target;
+  const cfg=CLEAR_CONFIG[target];
+  document.getElementById('modalIcon').textContent=cfg.icon;
+  document.getElementById('modalTitle').textContent=cfg.title;
+  document.getElementById('modalBody').textContent=cfg.body;
+  document.getElementById('modalConfirmBtn').textContent=cfg.confirmLabel;
+  document.getElementById('modalChecklist').innerHTML=cfg.items.map(i=>
     `<div class="modal-check-item"><span class="ck">✕</span><span>${i.icon} ${i.label}</span></div>`
   ).join('');
   document.getElementById('confirmModal').classList.add('show');
 }
 
-function closeModal() {
+function confirmNukeAll(){ confirmClear('all'); }
+
+function closeModal(){
   document.getElementById('confirmModal').classList.remove('show');
-  pendingClearTarget = null;
+  pendingClearTarget=null;
 }
 
-async function executeClear() {
-  const target = pendingClearTarget;
+async function executeClear(){
+  const target=pendingClearTarget;
   closeModal();
-  if (!target) return;
+  if(!target) return;
 
-  if (target === 'all' || target === 'zones') {
+  if(target==='all'||target==='zones'){
     await dbClear('zones');
-    drawnZones = [];
-    adminZoneLayers.forEach(l => adminMap && adminMap.removeLayer(l.layer));
-    adminZoneLayers = [];
-    if (currentPolyline) { adminMap && adminMap.removeLayer(currentPolyline); currentPolyline = null; }
-    currentPolyPoints = [];
-    isDrawingZone = false;
-    if(adminMap){ document.getElementById('drawZoneBtn').classList.remove('active-zone'); adminMap.getContainer().style.cursor=''; }
+    drawnZones=[];
+    adminZoneLayers.forEach(l=>adminMap&&adminMap.removeLayer(l.layer));
+    adminZoneLayers=[];
+    if(currentPolyline){adminMap&&adminMap.removeLayer(currentPolyline);currentPolyline=null;}
+    currentPolyPoints=[];isDrawingZone=false;
+    if(adminMap){document.getElementById('drawZoneBtn').classList.remove('active-zone');adminMap.getContainer().style.cursor='';}
     document.getElementById('drawingHint').classList.remove('show');
-    updateZoneList(); updateZoneCount();
+    updateZoneList();updateZoneCount();
   }
-  if (target === 'all' || target === 'workers') {
-    await dbClear('users');
-    await dbClear('locationLogs');
-    activeWorkers = {};
-    lastAlertTime = {};
-    Object.values(workerMarkers).forEach(m => {
-      if(adminMap){ adminMap.removeLayer(m); if(m._accCircle) adminMap.removeLayer(m._accCircle); }
+  if(target==='all'||target==='workers'){
+    await dbClear('users');await dbClear('locationLogs');
+    activeWorkers={};lastAlertTime={};
+    Object.values(workerMarkers).forEach(m=>{
+      if(adminMap){adminMap.removeLayer(m);if(m._accCircle) adminMap.removeLayer(m._accCircle);}
     });
-    workerMarkers = {};
-    updateWorkerList(); updateCounters();
+    workerMarkers={};
+    updateWorkerList();updateCounters();
   }
-  if (target === 'all' || target === 'photos') {
+  if(target==='all'||target==='photos'){
     await dbClear('photos');
-    // Reset photo status on remaining users
-    const users = await dbGetAll('users');
-    for(const u of users){ u.photoStatus='pending'; await dbPut('users',u); }
-    renderPhotoList([], []);
+    const users=await dbGetAll('users');
+    for(const u of users){u.photoStatus='pending';await dbPut('users',u);}
+    renderPhotoList([],[]);
   }
-  if (target === 'all' || target === 'alerts') {
-    await dbClear('alerts');
-    lastAlertTime = {};
-    renderAlerts();
+  if(target==='all'||target==='alerts'){
+    await dbClear('alerts');lastAlertTime={};renderAlerts();
   }
-  if (target === 'logs') {
+  if(target==='logs'){
     await dbClear('locationLogs');
-    // Remove map markers since they have no location data now
-    Object.values(workerMarkers).forEach(m => {
-      if(adminMap){ adminMap.removeLayer(m); if(m._accCircle) adminMap.removeLayer(m._accCircle); }
+    Object.values(workerMarkers).forEach(m=>{
+      if(adminMap){adminMap.removeLayer(m);if(m._accCircle) adminMap.removeLayer(m._accCircle);}
     });
-    workerMarkers = {};
-    Object.keys(activeWorkers).forEach(id => {
-      activeWorkers[id].lat=null; activeWorkers[id].lng=null; activeWorkers[id].status='unknown';
-    });
-    updateWorkerList(); updateCounters();
+    workerMarkers={};
+    Object.keys(activeWorkers).forEach(id=>{activeWorkers[id].lat=null;activeWorkers[id].lng=null;activeWorkers[id].status='unknown';});
+    updateWorkerList();updateCounters();
   }
 
-  showToast('Data Cleared', `${CLEAR_CONFIG[target].title} completed`, 'warn');
+  showToast('Data Cleared',`${CLEAR_CONFIG[target].title} completed`,'warn');
 }
 
-// Close modal on backdrop click
-document.getElementById('confirmModal').addEventListener('click', e => {
-  if (e.target === e.currentTarget) closeModal();
+document.getElementById('confirmModal').addEventListener('click',e=>{
+  if(e.target===e.currentTarget) closeModal();
 });
 
 // ── INIT ─────────────────────────────────────────────────────────
@@ -1527,8 +1666,6 @@ initDB().then(()=>{
   console.error('DB Init error:',e);
   showToast('DB Error','Could not initialize database','danger');
 });
-
-
 </script>
 </body>
 </html>
